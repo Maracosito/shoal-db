@@ -10,9 +10,9 @@ shoal-core = { path = "../shoal-core" }
 shoal-cache = { path = "../shoal-cache" }
 
 # HTTP stack
-axum = "0.7"
+axum = "0.8"
 tokio = { version = "1", features = ["full"] }
-tower-http = { version = "0.5", features = ["trace", "timeout"] }
+tower-http = { version = "0.6", features = ["trace", "timeout"] }
 
 # Serialization
 serde = { version = "1", features = ["derive"] }
@@ -26,28 +26,28 @@ async-stream = "0.3"
 # Misc
 uuid = { version = "1", features = ["v4", "serde"] }
 chrono = { version = "0.4", features = ["serde"] }
-parking_lot = "0.12"
-thiserror = "1"
+parking_lot = "0.13"
+thiserror = "2"
 anyhow = "1"
-toml = "0.8"
+toml = "1.2"
 
 # Auth / hashing
-sha2 = "0.10"
+sha2 = "0.11"
 subtle = "2"
 hex = "0.4"
-rand = "0.8"
+rand = "0.10"
 
 # Observability
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
-prometheus = "0.13"
-opentelemetry = "0.24"
-opentelemetry_sdk = { version = "0.24", features = ["rt-tokio"] }
-opentelemetry-otlp = "0.17"
-tracing-opentelemetry = "0.25"
+prometheus = "0.14"
+opentelemetry = "0.33"
+opentelemetry_sdk = { version = "0.33", features = ["rt-tokio"] }
+opentelemetry-otlp = "0.33"
+tracing-opentelemetry = "0.34"
 
 [dev-dependencies]
 tempfile = "3"
-tower = { version = "0.4", features = ["util"] }
+tower = { version = "0.5", features = ["util"] }
 http-body-util = "0.1"
-reqwest = { version = "0.12", features = ["json"] }
+reqwest = { version = "0.13", features = ["json"] }
