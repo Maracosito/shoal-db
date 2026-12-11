@@ -22,7 +22,7 @@ jobs:
       # Consumed by deploy/docker/docker-compose.yml as the bootstrap API key.
       SHOAL_API_KEY: dev-root-key
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Build and start the stack (API, worker, MinIO)
         run: docker compose -f deploy/docker/docker-compose.yml up -d --build
@@ -43,7 +43,7 @@ jobs:
           exit 1
 
       # ----- Python SDK e2e -----
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -58,7 +58,7 @@ jobs:
         run: python -m pytest -v
 
       # ----- TypeScript SDK e2e -----
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "20"
 
