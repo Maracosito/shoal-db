@@ -1,0 +1,58 @@
+# Single-node stack WITHOUT MinIO (the minio/minio image is no longer published on Docker Hub).
+# Data is stored on a local Docker volume (file:// storage) instead of S3.
+#
+# Usage, from this folder:
+#   docker compose -f docker-compose.local.yml up -d --build
+
+name: shoal-local
+
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    image: shoal/shoal:dev
+    restart: unless-stopped
+    working_dir: /home/shoal
+    environment:
+      SHOAL_LISTEN_ADDR: 0.0.0.0:8080
+      SHOAL_STORAGE_URL: file:///home/shoal/data
+      SHOAL_ROOT_API_KEY: dev-root-key
+      SHOAL_CACHE_DIR: /var/cache/shoal
+      SHOAL_CACHE_DISK_BYTES: "1073741824"
+      SHOAL_CACHE_MEMORY_BYTES: "134217728"
+      SHOAL_LOG: info
+    ports:
+      - "8080:8080"
+    volumes:
+      - shoal-home:/home/shoal
+      - api-cache:/var/cache/shoal
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+
+  embedder:
+    image: node:20-slim
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      SHOAL_URL: http://api:8080
+      PROXY_PORT: "8090"
+      EMBED_MODEL: gemini-embedding-2
+      EMBED_DIMENSIONS: "768"
+    ports:
+      - "8090:8090"
+    volumes:
+      - ./embed-proxy.js:/app/embed-proxy.js:ro
+    working_dir: /app
+    command: ["node", "embed-proxy.js"]
+
+
+volumes:
+  shoal-home:
+  api-cache:

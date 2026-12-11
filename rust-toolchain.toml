@@ -1,0 +1,4 @@
+[toolchain]
+# Same toolchain as CI (dtolnay/rust-toolchain@stable) and the Docker image (rust:1-bookworm).
+channel = "stable"
+components = ["rustfmt", "clippy"]
