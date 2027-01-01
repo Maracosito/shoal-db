@@ -11,7 +11,7 @@ categories = ["database-implementations"]
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-thiserror = "1"
-roaring = "0.10"
-rand = "0.8"
+thiserror = "2"
+roaring = "0.12"
+rand = "0.10"
 crc32fast = "1"
